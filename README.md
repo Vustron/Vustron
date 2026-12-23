@@ -1,44 +1,20 @@
-<!-- README.md -->
-
 <p><img src="./assets/header.svg" width="100%" alt="Vustron, full-stack web and mobile developer"></p>
 
 I'm a software developer from the Philippines, building at [@Bridge-Digital](https://github.com/Bridge-Digital). I make web apps with TypeScript, Next.js and Laravel, and mobile apps with Flutter. Off the clock it's anime, manga and RTS games.
 
-<a href="mailto:vustronvustronus@gmail.com"><kbd><br>&nbsp;&nbsp;Email me&nbsp;&nbsp;<br><br></kbd></a>
-<a href="https://www.linkedin.com/in/vustron"><kbd><br>&nbsp;&nbsp;LinkedIn&nbsp;&nbsp;<br><br></kbd></a>
+## Contact
 
-## Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Vustron/tagumlistings">TagumListings</a></h3>
-      <p>Appointment and reservation system for a real estate brokerage in Tagum City. Commissioned team project, <a href="https://rmetagumlisting.vercel.app">live here</a>.</p>
-      <p><sub>Next.js, Firebase, ImageKit</sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Vustron/Flutter-CatTalk">CatTalk</a></h3>
-      <p>Mobile chat app with voice and video calls, media sharing and push notifications.</p>
-      <p><sub>Flutter, Firebase, Agora</sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Vustron/Multi-Store-CMS-Firebase">Multi-Store CMS</a></h3>
-      <p>Admin dashboard for running several online stores, with <a href="https://github.com/Vustron/FoodHub">FoodHub</a> as one of its storefronts.</p>
-      <p><sub>Next.js, Firebase, Stripe, Upstash Redis</sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Vustron/Finance-Manager">Finance Manager</a></h3>
-      <p>Tracks accounts, categories and transactions, with CSV import and spending charts.</p>
-      <p><sub>Next.js, Hono, Drizzle ORM, Neon</sub></p>
-    </td>
-  </tr>
-</table>
+<a href="mailto:vustronvustronus@gmail.com"><img src="./assets/contact_email.webp" width="277" alt="Email vustronvustronus@gmail.com"></a>
+<a href="https://www.linkedin.com/in/vustron"><img src="./assets/contact_linkedin.webp" width="277" alt="LinkedIn in/vustron"></a>
+<a href="https://github.com/Vustron"><img src="./assets/contact_github.webp" width="277" alt="GitHub @Vustron"></a>
 
 ## Tech tree
 
-<p><img src="./assets/tech_tree.svg" width="100%" alt="TypeScript and JavaScript: React, Next.js, Expo, Framer Motion, Tailwind CSS, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Biome. Dart: Flutter. PHP: Laravel. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: PostgreSQL, MySQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma."></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech_tree.svg">
+  <source media="(max-width: 640px)" srcset="./assets/tech_tree_mobile.webp">
+  <img src="./assets/tech_tree.webp" width="100%" alt="TypeScript and JavaScript: React, Next.js, Expo, Framer Motion, Tailwind CSS, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Biome. Dart: Flutter. PHP: Laravel. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: PostgreSQL, MySQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma.">
+</picture>
 
 ## GitHub activity
 
