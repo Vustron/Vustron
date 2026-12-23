@@ -1,6 +1,8 @@
+<!-- README.md -->
+
 <p><img src="./assets/header.svg" width="100%" alt="Vustron, full-stack web and mobile developer"></p>
 
-I'm a software developer from the Philippines, building at [@Bridge-Digital](https://github.com/Bridge-Digital). I make web apps with TypeScript, Next.js and Laravel, and mobile apps with Flutter. Off the clock it's anime, manga and RTS games.
+I'm a software developer from the Philippines, building at [@Bridge-Digital](https://github.com/Bridge-Digital). I make web apps with Laravel, Inertia.js, React and TypeScript, and mobile apps with Flutter. Off the clock it's anime, manga and RTS games.
 
 ## Contact
 
@@ -11,9 +13,9 @@ I'm a software developer from the Philippines, building at [@Bridge-Digital](htt
 ## Tech tree
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech_tree.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech_tree_still.webp">
   <source media="(max-width: 640px)" srcset="./assets/tech_tree_mobile.webp">
-  <img src="./assets/tech_tree.webp" width="100%" alt="TypeScript and JavaScript: React, Next.js, Expo, Framer Motion, Tailwind CSS, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Biome. Dart: Flutter. PHP: Laravel. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: PostgreSQL, MySQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma.">
+  <img src="./assets/tech_tree.webp" width="100%" alt="Main stack: TypeScript, React, Inertia.js, Laravel, PHP. TypeScript: JavaScript, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Playwright, Biome, Framer Motion. React: Next.js, Expo. Inertia.js: Vite, Tailwind CSS. Laravel: Spatie, Pest. PHP: PHPStan, Rector. Dart: Flutter. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: MySQL, PostgreSQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Hostinger, Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma.">
 </picture>
 
 ## GitHub activity
