@@ -89,6 +89,15 @@ const isNow =
   ({ from, to }) =>
     from <= to ? day >= from && day <= to : day >= from || day <= to
 
+// CHANGED: a theme also says which season and mode it belongs to
+export const getThemes = (season) =>
+  Object.fromEntries(
+    Object.entries(THEMES[season]).map(([mode, theme]) => [
+      mode,
+      { ...theme, season, mode },
+    ]),
+  )
+
 export const pickThemes = (now) => {
   const [month, date] = new Intl.DateTimeFormat("en-US", {
     timeZone: TIME_ZONE,
@@ -98,5 +107,5 @@ export const pickThemes = (now) => {
     .format(now)
     .split("/")
     .map(Number)
-  return THEMES[SEASONS.find(isNow(month * 100 + date))?.id ?? "none"]
+  return getThemes(SEASONS.find(isNow(month * 100 + date))?.id ?? "none")
 }
