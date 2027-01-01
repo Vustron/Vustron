@@ -230,7 +230,7 @@ export const drawActivity = (theme, activity) => {
     ["All time", number(activity.allTime)],
     ["Current streak", pluralize(activity.streak.current, "day")],
     ["Longest streak", pluralize(activity.streak.longest, "day")],
-    ["Commits", number(activity.commits)],
+    ["Public commits", number(activity.commits)],
     ["Pull requests", number(activity.pullRequests)],
     ["Issues", number(activity.issues)],
     ["Stars", number(activity.stars)],
@@ -294,7 +294,7 @@ export const drawLanguageCard = (theme, activity) =>
     height: 284,
     title: "Top languages by repository and by commit",
     css: getWave(theme),
-    body: `${drawLanguages("Repositories", activity.languagesByRepository, 34)}${drawLanguages("Commits, last 12 months", activity.languagesByCommit, 450)}`,
+    body: `${drawLanguages("Public repositories", activity.languagesByRepository, 34)}${drawLanguages("Public commits", activity.languagesByCommit, 450)}`,
   })
 
 const HOUR_CELLS = 9
@@ -322,6 +322,6 @@ export const drawHourCard = (theme, { hours }) => {
     height: 276,
     title: `Commits by hour of day, most at ${formatHour(peak)}`,
     css: getWave(theme),
-    body: `${text(41, 50, "Commits by hour, UTC+8, last 12 months")}${text(WIDTH - 41, 50, `Most at ${formatHour(peak)}: ${number(most)}`, `class="strong" text-anchor="end"`)}${columns.join("")}`,
+    body: `${text(41, 50, "Public commits by hour, UTC+8")}${text(WIDTH - 41, 50, `Most at ${formatHour(peak)}: ${number(most)}`, `class="strong" text-anchor="end"`)}${columns.join("")}`,
   })
 }
