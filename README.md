@@ -1,6 +1,3 @@
-<!-- README.md -->
-
-<!-- CHANGED: the signature of the portfolio replaces the header -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity/signature-light.svg">
   <img src="./assets/activity/signature-dark.svg" width="100%" alt="Vustron, full-stack web and mobile developer">
@@ -10,7 +7,6 @@ I'm a software developer from the Philippines, building at [@Bridge-Digital](htt
 
 ## Contact
 
-<!-- CHANGED: the contact cards and the tech tree follow the season -->
 <a href="mailto:vustronvustronus@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/email-light.svg"><img src="./assets/activity/email-dark.svg" width="277" alt="Email vustronvustronus@gmail.com"></picture></a>
 <a href="https://www.linkedin.com/in/vustron"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/linkedin-light.svg"><img src="./assets/activity/linkedin-dark.svg" width="277" alt="LinkedIn in/vustron"></picture></a>
 <a href="https://github.com/Vustron"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/github-light.svg"><img src="./assets/activity/github-dark.svg" width="277" alt="GitHub @Vustron"></picture></a>
@@ -26,7 +22,6 @@ I'm a software developer from the Philippines, building at [@Bridge-Digital](htt
 
 ## GitHub activity
 
-<!-- CHANGED: own cards, redrawn every day by .github/workflows/activity.yml -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity/contributions-light.svg">
   <img src="./assets/activity/contributions-dark.svg" width="100%" alt="Contributions over the last year, streaks, commits, pull requests, issues and stars">
