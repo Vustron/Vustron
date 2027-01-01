@@ -72,6 +72,10 @@ const getYears = async (login, createdAt, now) => {
     return `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${to}") {
       totalCommitContributions
       ${CALENDAR}
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions { totalCount }
+        repository { id primaryLanguage { name } }
+      }
     }`
   })
   const { user } = await request(
@@ -81,15 +85,15 @@ const getYears = async (login, createdAt, now) => {
   return Object.values(user)
 }
 
-const getCommitDates = async (repository, author, since, after = null) => {
+const getCommitDates = async (repository, author, after = null) => {
   const { node } = await request(
-    `query ($id: ID!, $author: ID!, $since: GitTimestamp!, $after: String) {
+    `query ($id: ID!, $author: ID!, $after: String) {
       node(id: $id) {
         ... on Repository {
           defaultBranchRef {
             target {
               ... on Commit {
-                history(first: 100, after: $after, since: $since, author: { id: $author }) {
+                history(first: 100, after: $after, author: { id: $author }) {
                   pageInfo { hasNextPage endCursor }
                   nodes { authoredDate }
                 }
@@ -99,7 +103,7 @@ const getCommitDates = async (repository, author, since, after = null) => {
         }
       }
     }`,
-    { id: repository, author, since, after },
+    { id: repository, author, after },
   )
   const history = node?.defaultBranchRef?.target?.history
   if (!history) return []
@@ -110,7 +114,6 @@ const getCommitDates = async (repository, author, since, after = null) => {
         ...(await getCommitDates(
           repository,
           author,
-          since,
           history.pageInfo.endCursor,
         )),
       ]
@@ -154,29 +157,23 @@ export const getActivity = async (login, now) => {
         issues { totalCount }
         contributionsCollection {
           ${CALENDAR}
-          commitContributionsByRepository(maxRepositories: 100) {
-            contributions { totalCount }
-            repository { id primaryLanguage { name } }
-          }
         }
       }
     }`,
     { login },
   )
   const lastYear = user.contributionsCollection
-  const active = lastYear.commitContributionsByRepository
-  const since = new Date(now)
-  since.setUTCFullYear(since.getUTCFullYear() - 1)
-
-  const [repositories, years, commitDates] = await Promise.all([
+  const [repositories, years] = await Promise.all([
     getRepositories(login),
     getYears(login, user.createdAt, now),
-    Promise.all(
-      active.map(({ repository }) =>
-        getCommitDates(repository.id, user.id, since.toISOString()),
-      ),
-    ),
   ])
+
+  // Every year counts, because recent work in private repositories is hidden
+  const active = years.flatMap((year) => year.commitContributionsByRepository)
+  const activeIds = [...new Set(active.map(({ repository }) => repository.id))]
+  const commitDates = await Promise.all(
+    activeIds.map((id) => getCommitDates(id, user.id)),
+  )
 
   const allDays = years
     .flatMap(getDays)
