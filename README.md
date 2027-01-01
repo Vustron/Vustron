@@ -1,6 +1,10 @@
 <!-- README.md -->
 
-<p><img src="./assets/header.svg" width="100%" alt="Vustron, full-stack web and mobile developer"></p>
+<!-- CHANGED: the signature of the portfolio replaces the header -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity/signature-light.svg">
+  <img src="./assets/activity/signature-dark.svg" width="100%" alt="Vustron, full-stack web and mobile developer">
+</picture>
 
 I'm a software developer from the Philippines, building at [@Bridge-Digital](https://github.com/Bridge-Digital). I make web apps with Laravel, Inertia.js, React and TypeScript, and mobile apps with Flutter. Off the clock it's anime, manga and RTS games.
 
@@ -20,16 +24,21 @@ I'm a software developer from the Philippines, building at [@Bridge-Digital](htt
 
 ## GitHub activity
 
-<p>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Vustron&theme=tokyonight" width="100%" alt="Contributions over the last year">
-  <img src="https://streak-stats.demolab.com?user=Vustron&theme=tokyonight&hide_border=true&card_width=700" width="100%" alt="Contribution streak">
-</p>
+<!-- CHANGED: own cards, redrawn every day by .github/workflows/activity.yml -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity/contributions-light.svg">
+  <img src="./assets/activity/contributions-dark.svg" width="100%" alt="Contributions over the last year, streaks, commits, pull requests, issues and stars">
+</picture>
 
 <details>
   <summary>Languages and commit times</summary>
   <br>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Vustron&theme=tokyonight" width="49%" alt="Top languages by repository">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Vustron&theme=tokyonight" width="49%" alt="Top languages by commit">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Vustron&theme=tokyonight" width="49%" alt="Stars, commits, pull requests and issues">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Vustron&theme=tokyonight&utcOffset=8" width="49%" alt="Commits by hour of day, UTC+8">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity/languages-light.svg">
+    <img src="./assets/activity/languages-dark.svg" width="100%" alt="Top languages by repository and by commit">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity/hours-light.svg">
+    <img src="./assets/activity/hours-dark.svg" width="100%" alt="Commits by hour of day, UTC+8">
+  </picture>
 </details>
