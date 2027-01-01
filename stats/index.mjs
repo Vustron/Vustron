@@ -1,6 +1,7 @@
 // stats/index.mjs
 // CHANGED: redraws the images of the README from the current activity
 import { mkdirSync, writeFileSync } from "node:fs"
+import { drawEmailCard, drawGitHubCard, drawLinkedInCard } from "./contact.mjs"
 import {
   drawActivity,
   drawHeader,
@@ -8,6 +9,7 @@ import {
   drawLanguageCard,
 } from "./draw.mjs"
 import { getActivity } from "./github.mjs"
+import { drawStackCard, drawStackMobileCard } from "./stack.mjs"
 import { pickThemes } from "./theme.mjs"
 
 const OUTPUT = new URL("../assets/activity/", import.meta.url)
@@ -17,6 +19,12 @@ const DRAWINGS = {
   contributions: drawActivity,
   languages: drawLanguageCard,
   hours: drawHourCard,
+  // CHANGED: these follow the season too
+  email: drawEmailCard,
+  linkedin: drawLinkedInCard,
+  github: drawGitHubCard,
+  stack: drawStackCard,
+  "stack-mobile": drawStackMobileCard,
 }
 
 const now = new Date()

@@ -10,16 +10,18 @@ I'm a software developer from the Philippines, building at [@Bridge-Digital](htt
 
 ## Contact
 
-<a href="mailto:vustronvustronus@gmail.com"><img src="./assets/contact_email.webp" width="277" alt="Email vustronvustronus@gmail.com"></a>
-<a href="https://www.linkedin.com/in/vustron"><img src="./assets/contact_linkedin.webp" width="277" alt="LinkedIn in/vustron"></a>
-<a href="https://github.com/Vustron"><img src="./assets/contact_github.webp" width="277" alt="GitHub @Vustron"></a>
+<!-- CHANGED: the contact cards and the tech tree follow the season -->
+<a href="mailto:vustronvustronus@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/email-light.svg"><img src="./assets/activity/email-dark.svg" width="277" alt="Email vustronvustronus@gmail.com"></picture></a>
+<a href="https://www.linkedin.com/in/vustron"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/linkedin-light.svg"><img src="./assets/activity/linkedin-dark.svg" width="277" alt="LinkedIn in/vustron"></picture></a>
+<a href="https://github.com/Vustron"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/github-light.svg"><img src="./assets/activity/github-dark.svg" width="277" alt="GitHub @Vustron"></picture></a>
 
 ## Tech tree
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech_tree_still.webp">
-  <source media="(max-width: 640px)" srcset="./assets/tech_tree_mobile.webp">
-  <img src="./assets/tech_tree.webp" width="100%" alt="Main stack: TypeScript, React, Inertia.js, Laravel, PHP. TypeScript: JavaScript, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Playwright, Biome, Framer Motion. React: Next.js, Expo. Inertia.js: Vite, Tailwind CSS. Laravel: Spatie, Pest. PHP: PHPStan, Rector. Dart: Flutter. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: MySQL, PostgreSQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Hostinger, Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma.">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/activity/stack-mobile-light.svg">
+  <source media="(max-width: 640px)" srcset="./assets/activity/stack-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity/stack-light.svg">
+  <img src="./assets/activity/stack-dark.svg" width="100%" alt="Main stack: TypeScript, React, Inertia.js, Laravel, PHP. TypeScript: JavaScript, Vue.js, Node.js, Bun, Deno, Hono, Drizzle ORM, Vitest, Playwright, Biome, Framer Motion. React: Next.js, Expo. Inertia.js: Vite, Tailwind CSS. Laravel: Spatie, Pest. PHP: PHPStan, Rector. Dart: Flutter. Java: Spring Boot, Gradle. Python: FastAPI, scikit-learn, Jupyter. Data and services: MySQL, PostgreSQL, SQLite, Turso, Redis, Upstash, Firebase, ImageKit. Shipping: Hostinger, Docker, GitHub Actions, Vercel, Google Cloud. Workspace: Git, GitHub, VS Code, PowerShell, Figma.">
 </picture>
 
 ## GitHub activity

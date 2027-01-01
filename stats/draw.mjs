@@ -1,6 +1,6 @@
 // stats/draw.mjs
 // CHANGED: draws the signature header and the activity cards as animated SVGs
-import { readFileSync } from "node:fs"
+import { card, random, round, text, WIDTH } from "./card.mjs"
 import {
   DIGITS,
   SIGNATURE_CELLS,
@@ -8,23 +8,11 @@ import {
   SIGNATURE_SIZE,
   STROKES,
 } from "./shapes.mjs"
+import { defineSprites, getOutline, placeSprite } from "./sprites.mjs"
 
-const WIDTH = 844
 const CENTER = WIDTH / 2
 const CELL = 11
 const CALENDAR_PITCH = 15
-
-const FONT = readFileSync(
-  new URL("./chakra-petch-600.woff2", import.meta.url),
-).toString("base64")
-
-// Small repeatable random numbers, so a quiet day draws the same picture
-const random = (seed) => {
-  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453
-  return value - Math.floor(value)
-}
-
-const round = (value) => Math.round(value * 100) / 100
 
 const shuffle = (items) =>
   items
@@ -32,25 +20,7 @@ const shuffle = (items) =>
     .sort((a, b) => a.at - b.at)
     .map(({ item }) => item)
 
-const escapeText = (text) =>
-  text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`)
-
 const number = (value) => value.toLocaleString("en-US")
-
-const card = ({ theme, height, title, css, body }) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}" role="img"><title>${escapeText(title)}</title><style>
-@font-face{font-family:"Chakra Petch";font-weight:600;src:url(data:font/woff2;base64,${FONT})}
-text{font:600 17px "Chakra Petch",sans-serif;fill:${theme.muted}}
-.strong{fill:${theme.foreground}}
-${theme.levels.map((color, level) => `.l${level}{fill:${color}}`).join("")}
-${css}
-</style><rect x=".5" y=".5" width="${WIDTH - 1}" height="${height - 1}" rx="10" fill="${theme.background}" stroke="${theme.border}"/>
-${body}
-</svg>
-`
-
-const text = (x, y, value, attributes = "") =>
-  `<text x="${round(x)}" y="${round(y)}" ${attributes}>${escapeText(String(value))}</text>`
 
 const cellAt = (size, attributes) =>
   `<rect x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" rx="2" ${attributes}/>`
@@ -78,6 +48,49 @@ const SIGNATURE_WIDTH = 660
 // When the brush starts, and how long it needs to cross the signature
 const BRUSH_START = 3.9
 const BRUSH_TIME = 1.6
+
+// CHANGED: what sits on the floor of the header in each season
+const FLOOR = {
+  halloween: [
+    ["pumpkin", 5, 26],
+    ["candy", 3, 88],
+    ["ghost", 5, 700],
+    ["pumpkin", 6, 752],
+  ],
+  christmas: [
+    ["tree", 7, 18],
+    ["gift", 4, 82],
+    ["gift", 5, 700],
+    ["tree", 6, 742],
+    ["cane", 4, 802],
+  ],
+  newyear: [
+    ["star", 4, 40],
+    ["spark", 3, 92],
+    ["spark", 4, 704],
+    ["star", 5, 768],
+  ],
+}
+const SPRITE_ROWS = {
+  pumpkin: 9,
+  candy: 5,
+  ghost: 9,
+  tree: 11,
+  gift: 8,
+  cane: 8,
+  star: 8,
+  spark: 7,
+}
+
+const drawFloor = (season) => {
+  const items = FLOOR[season] ?? []
+  const names = [...new Set(items.map(([name]) => name))]
+  const sprites = items.map(
+    ([name, pitch, x], index) =>
+      `<g transform="translate(${x} ${HEADER_HEIGHT - 14 - SPRITE_ROWS[name] * pitch})"><g class="floor" style="--d:${round(index * -0.6)}s">${placeSprite(name, pitch)}</g></g>`,
+  )
+  return defineSprites(names) + sprites.join("")
+}
 
 export const drawHeader = (theme, { days }) => {
   const scale = SIGNATURE_WIDTH / SIGNATURE_SIZE.width
@@ -118,16 +131,19 @@ export const drawHeader = (theme, { days }) => {
     height: HEADER_HEIGHT,
     title: "Signature of Vustron",
     css: `.c{opacity:0}
+${getOutline(theme, ".floor")}
 #strokes path{fill:none;stroke:#fff;stroke-linejoin:round;stroke-dasharray:1.02}
 @media (prefers-reduced-motion:no-preference){
+.floor{animation:hop 1.8s ease-in-out var(--d) infinite alternate}
 .c{opacity:1;fill:var(--b);translate:var(--p) var(--q);scale:${round((pitch * 0.82) / CELL)};animation:show .4s var(--i) backwards,fly 1.5s cubic-bezier(.6,0,.2,1) var(--d) backwards,swing 1.5s ease-in-out var(--d),leave .25s ease-in var(--o) forwards}
 #strokes path{animation:paint .26s cubic-bezier(.5,0,.3,1) var(--d) backwards}}
+@keyframes hop{from{transform:none}to{transform:translateY(-6px)}}
 @keyframes show{from{opacity:0}}
 @keyframes fly{from{translate:var(--x) var(--y);scale:1;fill:var(--a)}}
 @keyframes swing{50%{transform:translate(var(--u),var(--v)) rotate(90deg)}}
 @keyframes leave{to{scale:0;opacity:0}}
 @keyframes paint{from{stroke-dashoffset:1.02}}`,
-    body: `${cells.join("")}
+    body: `${drawFloor(theme.season)}${cells.join("")}
 <g transform="translate(${left} ${round(top)}) scale(${scale})"><mask id="strokes" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1080" height="460">${strokes.join("")}</mask><g mask="url(#strokes)"><path class="l3" d="${SIGNATURE_PATH}"/></g></g>`,
   })
 }
