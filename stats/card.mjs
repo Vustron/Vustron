@@ -32,8 +32,11 @@ export const card = ({
   title,
   css,
   body,
+  hasSky = true,
 }) => {
-  const sky = drawSky(theme, width, height, title.length * 10)
+  const sky = hasSky
+    ? drawSky(theme, width, height, title.length * 10)
+    : { css: "", body: "" }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>${escapeText(title)}</title><style>
 @font-face{font-family:"Chakra Petch";font-weight:600;src:url(data:font/woff2;base64,${FONT})}
 text{font:600 17px "Chakra Petch",sans-serif;fill:${theme.muted}}

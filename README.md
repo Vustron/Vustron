@@ -6,6 +6,13 @@
   <img src="./assets/activity/signature-dark.svg" width="100%" alt="Vustron, full-stack web and mobile developer">
 </picture>
 
+<!-- CHANGED: the theme menu of the portfolio. Every theme has its own page -->
+<a href="https://github.com/Vustron"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/pick-date-light.svg"><img src="./assets/activity/pick-date-dark.svg" width="163" alt="Theme by date"></picture></a>
+<a href="./themes/normal.md"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/pick-normal-light.svg"><img src="./assets/activity/pick-normal-dark.svg" width="163" alt="Normal theme"></picture></a>
+<a href="./themes/halloween.md"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/pick-halloween-light.svg"><img src="./assets/activity/pick-halloween-dark.svg" width="163" alt="Halloween theme"></picture></a>
+<a href="./themes/christmas.md"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/pick-christmas-light.svg"><img src="./assets/activity/pick-christmas-dark.svg" width="163" alt="Christmas theme"></picture></a>
+<a href="./themes/newyear.md"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/activity/pick-newyear-light.svg"><img src="./assets/activity/pick-newyear-dark.svg" width="163" alt="New Year theme"></picture></a>
+
 I'm a software developer from the Philippines, building at [@Bridge-Digital](https://github.com/Bridge-Digital). I make web apps with Laravel, Inertia.js, React and TypeScript, and mobile apps with Flutter. Off the clock it's anime, manga and RTS games.
 
 ## Contact

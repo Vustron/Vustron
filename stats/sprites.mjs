@@ -126,6 +126,58 @@ yywwwyy
 ..www..
 .y.y.y.
 ...y...`,
+  // The V of the logo, dressed for each season
+  iconHalloween: `
+.......gG.......
+......ggG.......
+...oooOgOooo....
+.ooooOooOooOooo.
+.oooooooooooooo.
+ookkoooooooookko
+ookkkoooooookkko
+oookkoooooookkoo
+oookkkoooookkkoo
+ooookkoooookkooo
+ooookkkoookkkooo
+oooookkoookkoooo
+.oooookkokkoooo.
+.ooooookkkooooo.
+..oooookkkoooo..
+...OooOooOooO...`,
+  iconChristmas: `
+GGGGrrrGGGGGGGGG
+GGrrrrrrGGGGGGGG
+GssRrrrrGGGGGGGG
+GssRrrrrrGGGGGGG
+GGssssssssGGwwwG
+GGssssssssGGwwwG
+GGGwwwGGGGGwwwGG
+GGGwwwGGGGGwwwGG
+GGGGwwwGGGwwwGGG
+GGGGwwwGGGwwwGGG
+GGGGGwwwGwwwGGGG
+GGGGGwwwGwwwGGGG
+GGGGGGwwwwwGGGGG
+GGGGGGwwwwwGGGGG
+GGGGGGGwwwGGGGGG
+GGGGGGGGGGGGGGGG`,
+  iconNewyear: `
+nnnnnnnnnnynnynn
+nnnnnnnnnnnynynn
+nyyynnnnnynnnnny
+nyyynnnnnnnyyynn
+nnyyynnnnynyyyny
+nnnyynnnnnnyynnn
+nnnyyynnnnyyynyn
+nnnnyynnnnyynnnn
+nnnnyyynnyyynnnn
+nnnnnyynnyynnnnn
+nnnnnyyyyyynnnnn
+nnnnnnyyyynnnnnn
+nnnnnnyyyynnnnnn
+nnnnnnnyynnnnnnn
+nnnnnnnyynnnnnnn
+nnnnnnnnnnnnnnnn`,
 }
 
 // Draws a sprite as one path for every color

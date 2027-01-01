@@ -98,7 +98,10 @@ export const getThemes = (season) =>
     ]),
   )
 
-export const pickThemes = (now) => {
+// CHANGED: the choice is a season, "none" for the normal theme or "auto" to
+// follow the dates, like the theme menu of the portfolio
+export const pickThemes = (now, choice) => {
+  if (choice !== "auto") return getThemes(choice)
   const [month, date] = new Intl.DateTimeFormat("en-US", {
     timeZone: TIME_ZONE,
     month: "numeric",
